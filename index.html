@@ -77,21 +77,21 @@
         }
 
         .logo-icon {
-    width: 40px;
-    height: 40px;
-    background: var(--primary-dark);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
+            width: 40px;
+            height: 40px;
+            background: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
 
-.logo-img {
-    width: 26px;   /* controls butterfly size */
-    height: 26px;
-    object-fit: contain;
-}
+        .logo-img {
+            width: 26px;   /* controls butterfly size */
+            height: 26px;
+            object-fit: contain;
+        }
 
         .logo {
             font-family: 'Lora', serif;
@@ -158,6 +158,10 @@
         .cart-btn:hover {
             background: var(--primary-teal);
             transform: scale(1.05);
+        }
+
+        .call-btn {
+            text-decoration: none;
         }
 
         .icon-btn {
@@ -333,12 +337,14 @@
             box-shadow: 0 30px 80px rgba(45, 122, 122, 0.2);
             border: 4px solid var(--white);
         }
+
         .hero-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* fills container nicely */
-    border-radius: 16px;
-}
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* fills container nicely */
+            object-position: center 60%;
+            border-radius: 16px;
+        }
 
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
@@ -445,6 +451,24 @@
             display: inline-block;
             position: relative;
             z-index: 1;
+        }
+
+        .product-photo {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, var(--light-mint) 0%, var(--primary-green) 100%);
+        }
+
+        .product-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .product-card h3 {
@@ -749,6 +773,69 @@
             box-shadow: 0 10px 25px rgba(45, 122, 122, 0.3);
         }
 
+        .wa-contact {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 0 auto 3rem;
+            text-decoration: none;
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        .wa-contact-icon {
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #25D366;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wa-contact-icon svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .wa-contact-text {
+            text-align: left;
+            line-height: 1.3;
+        }
+
+        .wa-contact-text span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .wa-contact-text strong {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .form-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+        }
+
+        .form-submit svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .wa-send-btn {
+            text-decoration: none;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
         /* ===== FOOTER ===== */
         footer {
             background: var(--primary-dark);
@@ -855,7 +942,7 @@
                 <a href="#blog">Parenting guide</a>
             </nav>
             <div class="nav-icons">
-                <button class="cart-btn">🛒 Cart <span>0</span></button>
+                <a href="tel:+918078822283" class="cart-btn call-btn" aria-label="Call Pupae">📞 Call</a>
             </div>
         </div>
     </header>
@@ -871,16 +958,16 @@
                 <h1>Where every baby begins to bloom</h1>
                 <p>Pupae is clothing for the first chapter — soft, safe, and full of wonder. Crafted for newborns and babies up to 3 years, from the heart of Wayanad.</p>
                 <div class="cta-buttons">
-                    <button class="btn-primary">Explore collection ↗</button>
-                    <button class="btn-secondary">Our story</button>
+                    <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth', block:'start'})">Explore collection ↗</button>
+                    <button class="btn-secondary" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth', block:'start'})">Our story</button>
                 </div>
             </div>
             <div class="hero-image">
                 <div class="weekly-badge">
-                    <div class="weekly-badge-title">⭐ WEEKLY STAR · APR 14-20, 2026</div>
-                    <div class="weekly-badge-text">Little Arya · Kochi</div>
+                    <div class="weekly-badge-title">🔥 TRENDING ART</div>
+                    <div class="weekly-badge-text">Xmas Crochet Baby Shoes</div>
                 </div>
-                <div class="hero-image-placeholder"><img src="pupaewhite.png" alt="Pupae Logo" class="logo-img"></div>
+                <div class="hero-image-placeholder"><img src="images/xmas-crochet-baby-shoes.jpg" alt="Xmas Crochet Baby Shoes - Trending" class="hero-img" onerror="this.onerror=null;this.src='pupaewhite.png';this.className='logo-img';"></div>
             </div>
         </div>
     </section>
@@ -888,38 +975,93 @@
     <!-- HERO PRODUCTS SECTION -->
     <section class="hero-products" id="products">
         <h2 class="section-title">Our Collections</h2>
-        <p class="section-subtitle">Discover our carefully curated collections for every stage of your baby's growth</p>
+        <p class="section-subtitle">Handpicked outfits, crochet toys and keychains, made with love</p>
         <div class="products-grid">
+
             <div class="product-card">
-                <div class="product-icon">👕</div>
-                <h3>Clothing</h3>
-                <p>Soft, organic cotton wear designed for delicate skin. From bodysuits to sleepwear, every piece is crafted with love.</p>
-                <a href="#contact">Enquire Now →</a>
+                <div class="product-photo"><img src="images/xmas-crochet-baby-shoes.jpg" alt="Xmas Crochet Baby Shoes" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>🎄 Xmas Crochet Baby Shoes</h3>
+                <p>Trending now: festive red crochet booties with white cuffs, bows and pom-poms.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Xmas%20Crochet%20Baby%20Shoes.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
             </div>
+
             <div class="product-card">
-                <div class="product-icon">🛏️</div>
-                <h3>Bedding</h3>
-                <p>Premium, gentle bedding sets to create the coziest sleep environment for your little one.</p>
-                <a href="#contact">Enquire Now →</a>
+                <div class="product-photo"><img src="images/crochet-evil-eye-car-hanging.jpg" alt="Crochet Evil Eye Car Hanging" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>Crochet Evil Eye Car Hanging</h3>
+                <p>Handcrocheted evil eye (nazar) car hanging in deep blue, white and teal.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Crochet%20Evil%20Eye%20Car%20Hanging.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
             </div>
+
             <div class="product-card">
-                <div class="product-icon">🍽️</div>
-                <h3>Feeding</h3>
-                <p>Safe, food-grade essentials for mealtime. Designed for comfort and your baby's health.</p>
-                <a href="#contact">Enquire Now →</a>
+                <div class="product-photo"><img src="images/embroidered-floral-coord-set.jpg" alt="Embroidered Floral Co-ord Set" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>Embroidered Floral Co-ord Set</h3>
+                <p>White cotton top with embroidered bow details and a green scalloped hem, paired with elasticated wide-leg pants.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Embroidered%20Floral%20Co-ord%20Set.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
             </div>
+
             <div class="product-card">
-                <div class="product-icon">📦</div>
-                <h3>Delivery Set</h3>
-                <p>Complete care packages for new parents. Everything you need, thoughtfully assembled.</p>
-                <a href="#contact">Enquire Now →</a>
+                <div class="product-photo"><img src="images/ruffle-top-gingham-shorts-set.jpg" alt="Ruffle Top & Gingham Shorts Set" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>Ruffle Top & Gingham Shorts Set</h3>
+                <p>Tiered ruffle top with a gingham bow, matched with soft check shorts and an elasticated waistband.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Ruffle%20Top%20%26%20Gingham%20Shorts%20Set.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
             </div>
+
             <div class="product-card">
-                <div class="product-icon">💝</div>
-                <h3>Pre-Delivery</h3>
-                <p>Prepare for arrival with our carefully selected bundles. Pure essentials, pure joy.</p>
-                <a href="#contact">Enquire Now →</a>
+                <div class="product-photo"><img src="images/mandarin-shirt-striped-shorts-set.jpg" alt="Mandarin Collar Shirt Set" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>Mandarin Collar Shirt Set</h3>
+                <p>Crisp mandarin collar shirt with button sleeve tabs, paired with striped cuffed shorts.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Mandarin%20Collar%20Shirt%20Set.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
             </div>
+
+            <div class="product-card">
+                <div class="product-photo"><img src="images/corduroy-dungaree-sweatshirt-set.jpg" alt="Corduroy Dungaree & Sweatshirt Set" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>Corduroy Dungaree & Sweatshirt Set</h3>
+                <p>Green corduroy dungarees with button straps and a plaid-collar sweatshirt with ribbed cuffs.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Corduroy%20Dungaree%20%26%20Sweatshirt%20Set.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-photo"><img src="images/crochet-bunny.jpg" alt="Crochet Bunny" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>Crochet Bunny</h3>
+                <p>A soft, handmade crochet bunny, a gentle companion for little ones.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Crochet%20Bunny.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-photo"><img src="images/crochet-doll-wavy-hair.jpg" alt="Crochet Doll with Wavy Hair" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>Crochet Doll with Wavy Hair</h3>
+                <p>Handcrocheted doll with wavy yarn hair, a crochet bow clip and a scalloped-hem dress.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Crochet%20Doll%20with%20Wavy%20Hair.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-photo"><img src="images/sleepy-baby-crochet-doll.jpg" alt="Sleepy Baby Crochet Doll" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>Sleepy Baby Crochet Doll</h3>
+                <p>Sweet sleepy baby doll in a blue crochet suit with a star detail and cream pom-pom cap.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Sleepy%20Baby%20Crochet%20Doll.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-photo"><img src="images/crochet-letter-keychain.jpg" alt="Crochet Letter Keychain" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>Crochet Letter Keychain</h3>
+                <p>Crocheted letter keychain with pearl-centre flowers and a gold key ring.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Crochet%20Letter%20Keychain.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-photo"><img src="images/crochet-corgi-keychain.jpg" alt="Crochet Corgi Keychain" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>Crochet Corgi Keychain</h3>
+                <p>Cute crochet corgi with pointed ears and a red collar with bell, on a metal key ring.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Crochet%20Corgi%20Keychain.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
+            </div>
+
+            <div class="product-card">
+                <div class="product-photo"><img src="images/crochet-ladybug-keychain.jpg" alt="Crochet Ladybug Keychain" loading="lazy" onerror="this.style.display='none'"></div>
+                <h3>Crochet Ladybug Keychain</h3>
+                <p>Cheerful crochet ladybug with curved antennae and dotted body, on a metal key ring.</p>
+                <a href="https://wa.me/918078822283?text=Hi%20Pupae%21%20I%27m%20interested%20in%20Crochet%20Ladybug%20Keychain.%20Could%20you%20share%20more%20details%3F" target="_blank" rel="noopener">Enquire Now →</a>
+            </div>
+
         </div>
     </section>
 
@@ -1042,27 +1184,13 @@
     <!-- CONTACT SECTION -->
     <section class="contact-section" id="contact">
         <h2 class="section-title">Get In Touch</h2>
-        <p class="section-subtitle">Have questions? We'd love to hear from you. Send us an enquiry and we'll respond within 24 hours.</p>
+        <p class="section-subtitle">Have questions? We'd love to hear from you. Send us an enquiry on WhatsApp and we'll respond within 24 hours.</p>
         <div class="contact-container">
-            <form>
-                <div class="form-group">
-                    <label for="name">Your Name</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="product">Interested In</label>
-                    <input type="text" id="product" name="product" placeholder="e.g., Clothing, Bedding, Delivery Set">
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" required placeholder="Tell us more about what you're looking for..."></textarea>
-                </div>
-                <button type="submit" class="form-submit">Send Enquiry</button>
-            </form>
+            <a class="wa-contact" href="https://wa.me/918078822283" target="_blank" rel="noopener">
+                <div class="wa-contact-icon"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></div>
+                <div class="wa-contact-text"><span>Chat with us on WhatsApp</span><strong>8078822283</strong></div>
+            </a>
+            <a href="https://wa.me/918078822283?text=Hi%20Pupae!%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" class="form-submit wa-send-btn"><svg class="" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Send on WhatsApp</a>
         </div>
     </section>
 
@@ -1113,13 +1241,6 @@
             });
         });
 
-        // Form submission
-        document.querySelector('form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thank you for your enquiry! We\'ll get back to you within 24 hours.');
-            this.reset();
-        });
-
         // Simple animation on scroll
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1135,12 +1256,6 @@
             el.style.transform = 'translateY(20px)';
             el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
             observer.observe(el);
-        });
-
-        // Cart counter animation
-        document.querySelector('.cart-btn').addEventListener('click', function() {
-            const counter = this.querySelector('span');
-            counter.textContent = parseInt(counter.textContent) + 1;
         });
     </script>
 </body>
